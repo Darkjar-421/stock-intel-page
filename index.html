@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-mode="github">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070b16">
+<title>Stock Intel Pro</title>
+<link rel="manifest" href="static/manifest.webmanifest">
+<link rel="icon" href="static/icon-192.png">
+<link rel="apple-touch-icon" href="static/icon-192.png">
+<link rel="stylesheet" href="static/style.css?v=4030019a9b2b">
+</head>
+<body>
+<svg hidden aria-hidden="true">
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"/></symbol>
+  <symbol id="i-stocks" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><path d="M12 12l6-6M20.5 9A9 9 0 1 1 15 3.5M16 13a4 4 0 1 1-3-5"/></symbol>
+  <symbol id="i-filings" viewBox="0 0 24 24"><path d="M3 21h18M5 18v-7M10 18v-7M14 18v-7M19 18v-7M3 9l9-6 9 6z"/></symbol>
+</svg>
+
+<form id="lock" hidden>
+  <svg class="logo"><use href="#i-pulse"/></svg>
+  <h1>Stock Intel Pro</h1>
+  <label for="passcode">Passcode</label>
+  <input type="text" name="username" value="stock-intel-pro" autocomplete="username" hidden>
+  <input id="passcode" type="password" autocomplete="current-password" required>
+  <label class="check"><input id="remember" type="checkbox" checked> Remember on this device</label>
+  <button class="primary">Unlock</button>
+  <p id="lockMessage" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <div id="sample" class="banner" hidden>Sample data. Every company, person, fund and price below is invented.</div>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg class="logo"><use href="#i-pulse"/></svg>
+        <div><h1>Stock Intel Pro</h1><p id="stamp"></p></div>
+      </div>
+      <form id="scan">
+        <label class="sr" for="ticker">Search any US stock by company or ticker</label>
+        <input id="ticker" placeholder="Company or ticker" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" required>
+        <button id="scanBtn" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      </form>
+    </div>
+    <nav class="wrap" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-home" aria-controls="home"><svg><use href="#i-pulse"/></svg><span>Today</span></button>
+      <button role="tab" id="tab-stocks" aria-controls="stocks"><svg><use href="#i-stocks"/></svg><span>Stocks</span></button>
+      <button role="tab" id="tab-news" aria-controls="news"><svg><use href="#i-news"/></svg><span>News</span></button>
+      <button role="tab" id="tab-radar" aria-controls="radar"><svg><use href="#i-radar"/></svg><span>Radar</span></button>
+      <button role="tab" id="tab-filings" aria-controls="filings"><svg><use href="#i-filings"/></svg><span>Filings</span></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p id="message" role="status"></p>
+    <div id="home" role="tabpanel" aria-labelledby="tab-home">
+      <section id="view"></section>
+      <section id="ideas" class="card"></section>
+      <section id="fields" class="card"></section>
+      <section id="pulse" class="card"></section>
+      <section id="counts" class="card" aria-label="Ratings today"></section>
+      <section id="top" class="card"></section>
+      <section id="changed" class="card"></section>
+      <section id="soon" class="card"></section>
+      <details id="economy"><summary>Economy</summary><div><section id="macro"></section></div></details>
+      <details id="record"><summary>Track record</summary><div><section id="track"></section></div></details>
+      <section id="checked"></section>
+      <section id="watchlist" class="card"></section>
+      <details id="more">
+        <summary>Daily briefing and earlier days</summary>
+        <div>
+          <section id="summary" class="brief"></section>
+          <section id="suggestions"></section>
+          <section id="ratings" class="card flush"></section>
+        </div>
+      </details>
+    </div>
+    <div id="stocks" role="tabpanel" aria-labelledby="tab-stocks" hidden><section id="mine" class="card"></section><section id="field" class="card"></section><section id="browse" class="card"></section></div>
+    <div id="news" role="tabpanel" aria-labelledby="tab-news" hidden></div>
+    <div id="radar" role="tabpanel" aria-labelledby="tab-radar" hidden></div>
+    <div id="filings" role="tabpanel" aria-labelledby="tab-filings" hidden>
+      <div id="kinds"></div><div id="deals"></div><div id="moves" class="stackgap" hidden></div><div id="congress" hidden></div>
+    </div>
+    <p class="foot">Research for educational use, not financial advice. 13F filings can be 45 days old when published, and congressional trades are often disclosed weeks after the trade.</p>
+  </main>
+  <dialog id="panel" aria-labelledby="panelTitle"></dialog>
+</div>
+<script src="static/app.js?v=1914045df7f8"></script>
+</body>
+</html>
